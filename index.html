@@ -864,7 +864,7 @@
 
 <!-- 分享遮罩 -->
 <div class="share-mask" id="shareMask" onclick="hideShareTip()">
-  <p>👆 点击右上角<br>晒出你的未来人生~</p>
+  <p>👆 点击右上角菜单<br>截图或分享你的未来人生~</p>
 </div>
 
 <script>
@@ -1300,17 +1300,19 @@ function showShareTip() {
   
   if (isWechat) {
     document.getElementById('shareMask').classList.add('active');
+  } else if (navigator.share) {
+    navigator.share({
+      title: '未来人生测试',
+      text: '测了测我的未来人生，居然这么壕！快来看看你的~',
+      url: window.location.href
+    }).catch(function(){ showSaveTip(); });
   } else {
-    if (navigator.share) {
-      navigator.share({
-        title: '未来人生测试',
-        text: '测了测我的未来人生，居然这么壕！快来看看你的~',
-        url: window.location.href
-      });
-    } else {
-      alert('长按页面截图，分享给朋友比比谁的未来更牛~');
-    }
+    showSaveTip();
   }
+}
+
+function showSaveTip() {
+  document.getElementById('shareMask').classList.add('active');
 }
 
 function hideShareTip() {
@@ -1318,7 +1320,7 @@ function hideShareTip() {
 }
 
 function saveResult() {
-  alert('长按页面截图，保存你的未来人生~');
+  showSaveTip();
 }
 
 // ========== 重测 ==========
