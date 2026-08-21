@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="测测你未来的人生 - 房子车子财富对象孩子">
+<title>未来人生测试 - 10年后你会过上什么样的生活？</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 30%, #312e81 60%, #4c1d95 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  /* 星空背景 */
+  .stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* 顶部 */
+  .header {
+    text-align: center;
+    padding: 36px 20px 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .header .icon-row {
+    font-size: 48px;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 13px;
+    color: #c4b5fd;
+    opacity: 0.8;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.15);
+    color: #fcd34d;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 10px;
+    font-weight: 600;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+
+  /* 进度条 */
+  .progress-bar {
+    margin: 0 20px 16px;
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b, #ef4444);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 12px;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  /* 问题卡片 */
+  .question-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 0 16px 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: slideUp 0.4s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .question-num {
+    display: inline-block;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1f2937;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  /* 选项 */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-size: 14px;
+    color: #e9d5ff;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn:hover {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: rgba(251, 191, 36, 0.3);
+  }
+  .option-btn.selected {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: #fbbf24;
+    color: #fef3c7;
+    font-weight: 500;
+  }
+  .option-btn .option-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .option-btn .option-text { flex: 1; }
+  .option-btn .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .option-btn.selected .check {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #1f2937;
+  }
+
+  /* 按钮 */
+  .action-btn {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 18px 16px;
+    padding: 18px;
+    color: #1f2937;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .action-btn.primary {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ef4444 100%);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+  }
+  .action-btn:active { transform: scale(0.98); }
+  .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* 结果页 */
+  .result-page { display: none; }
+  .result-page.show { display: block; }
+
+  .result-hero {
+    text-align: center;
+    padding: 32px 24px 28px;
+    background: linear-gradient(135deg, #78350f 0%, #b45309 40%, #d97706 70%, #f59e0b 100%);
+    margin: 0 0 16px;
+    border-radius: 0 0 36px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '✨';
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    font-size: 50px;
+    opacity: 0.25;
+  }
+  .result-hero::after {
+    content: '🌟';
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+    font-size: 36px;
+    opacity: 0.25;
+  }
+  .result-hero .label {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .result-hero .score {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .result-hero .score .unit {
+    font-size: 22px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-left: 4px;
+  }
+  .result-hero .level {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    padding: 8px 22px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .result-hero .desc {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+  }
+
+  /* 人生卡片 */
+  .life-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 0 16px 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .title-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.2));
+  }
+
+  /* 房子 */
+  .house-showcase {
+    position: relative;
+    height: 120px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .house-grade {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .house-info h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #fef3c7;
+  }
+  .house-value {
+    font-size: 14px;
+    color: #fbbf24;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .house-desc {
+    font-size: 12px;
+    color: #c4b5fd;
+    line-height: 1.6;
+  }
+
+  /* 车子 */
+  .car-showcase {
+    position: relative;
+    height: 100px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .car-info h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fef3c7;
+    margin-bottom: 2px;
+  }
+  .car-value {
+    font-size: 13px;
+    color: #fbbf24;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .car-desc {
+    font-size: 12px;
+    color: #c4b5fd;
+    line-height: 1.6;
+  }
+
+  /* 财富 */
+  .wealth-display {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+  .wealth-amount {
+    font-size: 40px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .wealth-amount .prefix {
+    font-size: 18px;
+    margin-right: 4px;
+  }
+  .wealth-label {
+    font-size: 12px;
+    color: #c4b5fd;
+    margin-top: 4px;
+  }
+  .wealth-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .wealth-tag {
+    padding: 6px 12px;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 14px;
+    font-size: 11px;
+    color: #fcd34d;
+  }
+
+  /* 对象 */
+  .partner-showcase {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .partner-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: linear-gradient(135deg, rgba(236,72,153,0.3), rgba(251,191,36,0.3));
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    flex-shrink: 0;
+  }
+  .partner-info { flex: 1; }
+  .partner-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fce7f3;
+    margin-bottom: 4px;
+  }
+  .partner-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .partner-trait {
+    font-size: 10px;
+    padding: 2px 8px;
+    background: rgba(236, 72, 153, 0.2);
+    border-radius: 8px;
+    color: #fbcfe8;
+  }
+  .partner-desc {
+    font-size: 12px;
+    color: #c4b5fd;
+    line-height: 1.6;
+  }
+
+  /* 孩子 */
+  .kids-container {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 14px;
+  }
+  .kid-item {
+    text-align: center;
+  }
+  .kid-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 6px;
+  }
+  .kid-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fef3c7;
+  }
+  .kid-achievement {
+    font-size: 10px;
+    color: #c4b5fd;
+    margin-top: 2px;
+  }
+  .kids-desc {
+    text-align: center;
+    font-size: 12px;
+    color: #c4b5fd;
+    line-height: 1.6;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* 标签 */
+  .life-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .life-tag {
+    padding: 7px 14px;
+    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(245,158,11,0.15));
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 16px;
+    font-size: 12px;
+    color: #fcd34d;
+    font-weight: 500;
+  }
+
+  /* 人生关键词 */
+  .keyword-big {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fbbf24, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding: 10px 0;
+    letter-spacing: 8px;
+  }
+
+  /* 分享卡片 */
+  .share-card {
+    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(236,72,153,0.15));
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  .share-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #fef3c7;
+  }
+  .share-card p {
+    font-size: 12px;
+    color: #c4b5fd;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .share-btn-group {
+    display: flex;
+    gap: 10px;
+  }
+  .share-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .share-btn.primary {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1f2937;
+  }
+  .share-btn.secondary {
+    background: rgba(255,255,255,0.1);
+    color: #e9d5ff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  /* 广告位 */
+  .ad-slot {
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 0 16px 14px;
+  }
+  .ad-slot .ad-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    color: #d1d5db;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  /* 底部 */
+  .footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 10px;
+    color: #6b7280;
+    line-height: 1.6;
+    opacity: 0.6;
+  }
+
+  /* 加载遮罩 */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.95);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .loading-overlay.active { display: flex; }
+  .loading-spinner {
+    width: 56px;
+    height: 56px;
+    border: 4px solid rgba(251, 191, 36, 0.2);
+    border-top-color: #fbbf24;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .loading-text {
+    margin-top: 16px;
+    color: #fcd34d;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .loading-sub {
+    margin-top: 6px;
+    color: #c4b5fd;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 分享遮罩 */
+  .share-mask {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    text-align: right;
+    padding: 30px 20px;
+  }
+  .share-mask.active { display: block; }
+  .share-mask p {
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  /* 重测按钮 */
+  .retry-btn {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 14px 16px;
+    padding: 14px;
+    background: rgba(255,255,255,0.08);
+    color: #fcd34d;
+    border: 1.5px solid rgba(251, 191, 36, 0.3);
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .retry-btn:active { background: rgba(251,191,36,0.1); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 星空背景 -->
+  <div class="stars" id="stars"></div>
+
+  <!-- 测试页 -->
+  <div id="quizPage">
+    <div class="header">
+      <div class="icon-row">🔮✨🏆</div>
+      <h1>未来人生测试</h1>
+      <div class="subtitle">10年后你会过上什么样的生活？</div>
+      <div class="badge">⭐ 已有 1,876,543 人测过</div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">第 1 题 / 共 10 题</div>
+
+    <div id="questionContainer"></div>
+
+    <button class="action-btn primary" id="nextBtn" onclick="nextQuestion()" disabled="">
+      下一题 →
+    </button>
+
+    <div class="footer">
+      本测试纯属娱乐，祝大家都能过上理想的人生 ✨<br>
+      © 2026 未来人生测试
+    </div>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="resultPage" class="result-page">
+    <div class="result-hero">
+      <div class="label">🌟 你的未来人生指数</div>
+      <div class="score">
+        <span id="lifeScore">88</span>
+        <span class="unit">分</span>
+      </div>
+      <div class="level" id="lifeLevel">🏆 人生赢家</div>
+      <div class="desc" id="lifeDesc">
+        你的未来简直是开了挂！<br>
+        事业爱情双丰收，财富自由不是梦~
+      </div>
+    </div>
+
+    <!-- 人生关键词 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">🎯</span>
+        你的人生关键词
+      </div>
+      <div class="keyword-big" id="keywordBig">大器晚成</div>
+      <div class="life-tags" id="lifeTags" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- 房子 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">🏠</span>
+        你未来的房子
+      </div>
+      <div class="house-showcase" id="houseShowcase">
+        🏡
+        <span class="house-grade" id="houseGrade">豪华</span>
+      </div>
+      <div class="house-info">
+        <h3 id="houseName">江景大平层</h3>
+        <div class="house-value" id="houseValue">市值约 1200 万</div>
+        <div class="house-desc" id="houseDesc">
+          位于城市核心地段，视野开阔，配套齐全。200平超大空间，落地窗俯瞰城市夜景，是你理想中的家。
+        </div>
+      </div>
+    </div>
+
+    <!-- 车子 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">🚗</span>
+        你未来的座驾
+      </div>
+      <div class="car-showcase" id="carShowcase">
+        🚙
+      </div>
+      <div class="car-info">
+        <h3 id="carName">特斯拉 Model S</h3>
+        <div class="car-value" id="carValue">价值约 90 万</div>
+        <div class="car-desc" id="carDesc">
+          科技感十足，环保又有面儿。自动驾驶带你轻松出行，是你品味和身份的象征。
+        </div>
+      </div>
+    </div>
+
+    <!-- 财富 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">💰</span>
+        你的未来身家
+      </div>
+      <div class="wealth-display">
+        <div class="wealth-amount">
+          <span class="prefix">¥</span>
+          <span id="wealthAmount">3680</span>万
+        </div>
+        <div class="wealth-label">预计45岁时的净资产</div>
+        <div class="wealth-tags" id="wealthTags">
+          <span class="wealth-tag">💎 财务自由</span>
+          <span class="wealth-tag">📈 投资达人</span>
+          <span class="wealth-tag">🏆 事业有成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 对象 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">💕</span>
+        你未来的另一半
+      </div>
+      <div class="partner-showcase">
+        <div class="partner-avatar" id="partnerAvatar">👩</div>
+        <div class="partner-info">
+          <div class="partner-name" id="partnerName">温柔知性型</div>
+          <div class="partner-traits" id="partnerTraits"></div>
+          <div class="partner-desc" id="partnerDesc">
+            颜值高、性格好，和你有说不完的话。既是恋人也是挚友，互相扶持一起成长。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 孩子 -->
+    <div class="life-card">
+      <div class="card-title">
+        <span class="title-icon">👶</span>
+        你的未来宝宝
+      </div>
+      <div class="kids-container" id="kidsContainer"></div>
+      <div class="kids-desc" id="kidsDesc">
+        孩子们都很优秀懂事，是你最大的骄傲。一家人其乐融融，是别人羡慕的幸福家庭。
+      </div>
+    </div>
+
+    <div class="ad-slot">
+      <div class="ad-label">趣味推荐</div>
+      <div>更多测试等你发现</div>
+    </div>
+
+    <!-- 分享 -->
+    <div style="padding: 0 16px;">
+      <div class="share-card">
+        <h3>📤 晒出你的未来人生</h3>
+        <p>"测了测我的未来，居然这么壕！"<br>快让朋友也来测一测，比比谁的未来更牛~</p>
+        <div class="share-btn-group">
+          <button class="share-btn primary" onclick="showShareTip()">分享给朋友</button>
+          <button class="share-btn secondary" onclick="saveResult()">保存截图</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="retry-btn" onclick="restart()">🔄 再测一次（可能不一样哦）</button>
+
+    <div class="footer">
+      * 本测试纯属娱乐，仅供消遣<br>
+      * 未来掌握在自己手中，努力才是王道！<br>
+      * 祝你梦想成真 ✨<br>
+      <br>
+      © 2026 未来人生测试馆
+    </div>
+  </div>
+</div>
+
+<!-- 加载遮罩 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">正在窥探你的命运...</div>
+  <div class="loading-sub" id="loadingSub">天机不可泄露...</div>
+</div>
+
+<!-- 分享遮罩 -->
+<div class="share-mask" id="shareMask" onclick="hideShareTip()">
+  <p>👆 点击右上角<br>晒出你的未来人生~</p>
+</div>
+
+<script>
+// ========== 星星背景 ==========
+function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.width = (Math.random() * 3 + 1) + 'px';
+    star.style.height = star.style.width;
+    star.style.animationDelay = Math.random() * 2 + 's';
+    star.style.opacity = Math.random() * 0.5 + 0.3;
+    container.appendChild(star);
+  }
+}
+createStars();
+
+// ========== 题目 ==========
+const questions = [
+  {
+    id: 1,
+    title: '你现在的年龄是？',
+    options: [
+      { icon: '🌱', text: '18岁以下', value: { age: 16, wealth: 1.1, house: 1.1 } },
+      { icon: '🌿', text: '18-25岁', value: { age: 22, wealth: 1.0, house: 1.0 } },
+      { icon: '🌳', text: '26-35岁', value: { age: 30, wealth: 1.0, house: 1.0 } },
+      { icon: '🌲', text: '36岁以上', value: { age: 40, wealth: 1.2, house: 1.2 } }
+    ]
+  },
+  {
+    id: 2,
+    title: '你现在的学习/工作状态？',
+    options: [
+      { icon: '📚', text: '学生党，还在读书', value: { career: 60, wealth: 0.9 } },
+      { icon: '💼', text: '努力打拼中', value: { career: 75, wealth: 1.0 } },
+      { icon: '🚀', text: '事业上升期', value: { career: 90, wealth: 1.2 } },
+      { icon: '👑', text: '已经小有成就', value: { career: 95, wealth: 1.4 } }
+    ]
+  },
+  {
+    id: 3,
+    title: '你对赚钱的态度是？',
+    options: [
+      { icon: '🤑', text: '超级想发财，做梦都想', value: { wealth: 1.3, drive: 'high' } },
+      { icon: '💪', text: '努力工作，顺其自然', value: { wealth: 1.1, drive: 'mid' } },
+      { icon: '😌', text: '够花就行，开心最重要', value: { wealth: 0.8, drive: 'low' } },
+      { icon: '🎲', text: '搏一搏，单车变摩托', value: { wealth: 1.2, drive: 'risk' } }
+    ]
+  },
+  {
+    id: 4,
+    title: '你理想的生活方式是？',
+    options: [
+      { icon: '🏙️', text: '大城市打拼，出人头地', value: { house: 1.3, lifestyle: 'urban' } },
+      { icon: '🏡', text: '小城市安稳，岁月静好', value: { house: 0.9, lifestyle: 'quiet' } },
+      { icon: '🌍', text: '环游世界，自由自在', value: { house: 1.0, lifestyle: 'travel' } },
+      { icon: '🏔️', text: '归隐田园，远离喧嚣', value: { house: 0.8, lifestyle: 'nature' } }
+    ]
+  },
+  {
+    id: 5,
+    title: '你对爱情的期待？',
+    options: [
+      { icon: '💕', text: '一生一世一双人', value: { love: 95, partner: 'soulmate' } },
+      { icon: '🔥', text: '轰轰烈烈的爱情', value: { love: 80, partner: 'passionate' } },
+      { icon: '🤝', text: '平平淡淡才是真', value: { love: 85, partner: 'stable' } },
+      { icon: '😎', text: '随缘，一个人也挺好', value: { love: 60, partner: 'free' } }
+    ]
+  },
+  {
+    id: 6,
+    title: '你觉得自己最大的优点是？',
+    options: [
+      { icon: '🧠', text: '聪明，脑子转得快', value: { iq: 95, wealth: 1.2 } },
+      { icon: '💪', text: '坚持，认准了就不放弃', value: { grit: 95, wealth: 1.3 } },
+      { icon: '😊', text: '人缘好，朋友多', value: { eq: 90, wealth: 1.1 } },
+      { icon: '🍀', text: '运气一直不错', value: { luck: 90, wealth: 1.15 } }
+    ]
+  },
+  {
+    id: 7,
+    title: '你希望未来有几个孩子？',
+    options: [
+      { icon: '👶', text: '一个就够了', value: { kids: 1, wealth: 1.0 } },
+      { icon: '👧👦', text: '两个，凑个好字', value: { kids: 2, wealth: 0.95 } },
+      { icon: '👨‍👩‍👧‍👦', text: '三个及以上', value: { kids: 3, wealth: 0.85 } },
+      { icon: '🎮', text: '丁克，不想要孩子', value: { kids: 0, wealth: 1.2 } }
+    ]
+  },
+  {
+    id: 8,
+    title: '你对花钱的态度？',
+    options: [
+      { icon: '💰', text: '该花就花，及时行乐', value: { spend: 'high', wealth: 0.85 } },
+      { icon: '📊', text: '精打细算，该省则省', value: { spend: 'mid', wealth: 1.1 } },
+      { icon: '🏦', text: '能不花就不花，存钱要紧', value: { spend: 'low', wealth: 1.2 } },
+      { icon: '📈', text: '投资理财，钱生钱', value: { spend: 'invest', wealth: 1.35 } }
+    ]
+  },
+  {
+    id: 9,
+    title: '你最想拥有哪种超能力？',
+    options: [
+      { icon: '💎', text: '点石成金，财源滚滚', value: { wealth: 1.4, house: 1.3, car: 1.3 } },
+      { icon: '⏰', text: '时光倒流，永不后悔', value: { wisdom: 95, wealth: 1.1 } },
+      { icon: '🦅', text: '自由飞翔，想去哪去哪', value: { travel: 95, happiness: 90 } },
+      { icon: '💝', text: '读心术，看透人心', value: { love: 90, eq: 95 } }
+    ]
+  },
+  {
+    id: 10,
+    title: '你觉得10年后的自己会怎样？',
+    options: [
+      { icon: '🏆', text: '事业有成，人生赢家', value: { confidence: 'high', wealth: 1.25 } },
+      { icon: '😊', text: '比现在好一点吧', value: { confidence: 'mid', wealth: 1.0 } },
+      { icon: '🤷', text: '不知道，走一步看一步', value: { confidence: 'low', wealth: 0.9 } },
+      { icon: '🌙', text: '希望能躺平', value: { confidence: 'lazy', wealth: 0.85 } }
+    ]
+  }
+];
+
+// ========== 结果数据库 ==========
+const houseTypes = [
+  { name: '城中村出租屋', value: '月租 800 元', grade: '搬砖', icon: '🏚️', bg: 'linear-gradient(135deg, #6b7280, #4b5563)', desc: '虽然简陋，但也是属于你的小窝。努力奋斗，面包会有的，大房子也会有的！' },
+  { name: '两居室刚需房', value: '市值约 150 万', grade: '小康', icon: '🏠', bg: 'linear-gradient(135deg, #d1d5db, #9ca3af)', desc: '温馨舒适的小家，足够一家人住。虽然不是豪宅，但充满了生活的烟火气。' },
+  { name: '市区三居室', value: '市值约 400 万', grade: '中产', icon: '🏡', bg: 'linear-gradient(135deg, #93c5fd, #60a5fa)', desc: '位置不错，配套齐全，孩子上学方便。是很多人理想中的家。' },
+  { name: '江景大平层', value: '市值约 1200 万', grade: '豪华', icon: '🏢', bg: 'linear-gradient(135deg, #67e8f9, #22d3ee)', desc: '位于城市核心地段，视野开阔，落地窗俯瞰城市夜景。这才是品质生活！' },
+  { name: '独栋别墅', value: '市值约 5000 万', grade: '顶级', icon: '🏰', bg: 'linear-gradient(135deg, #fbbf24, #f59e0b)', desc: '带花园带泳池，私家领地，这就是传说中的豪宅了。人生赢家的标配！' }
+];
+
+const carTypes = [
+  { name: '比亚迪 F0', value: '价值约 4 万', icon: '🚗', bg: 'linear-gradient(135deg, #9ca3af, #6b7280)', desc: '代步神车，省油好开。虽然不贵，但能遮风挡雨，带你去想去的地方。' },
+  { name: '大众 帕萨特', value: '价值约 20 万', icon: '🚙', bg: 'linear-gradient(135deg, #93c5fd, #60a5fa)', desc: '商务家用两相宜，低调稳重有内涵。是很多中产家庭的首选。' },
+  { name: '宝马 3系', value: '价值约 35 万', icon: '🏎️', bg: 'linear-gradient(135deg, #fcd34d, #fbbf24)', desc: '操控之王，年轻人的梦想之车。既有面子又有驾驶乐趣。' },
+  { name: '特斯拉 Model S', value: '价值约 90 万', icon: '🚀', bg: 'linear-gradient(135deg, #c4b5fd, #a78bfa)', desc: '科技感十足，环保又有面儿。自动驾驶带你轻松出行，品味和身份的象征。' },
+  { name: '保时捷 911', value: '价值约 180 万', icon: '🏁', bg: 'linear-gradient(135deg, #f87171, #ef4444)', desc: '经典跑车，男人的终极梦想。开出去回头率200%，这就是成功的味道！' }
+];
+
+const partnerTypes = [
+  { name: '温柔知性型', avatar: '👩', traits: ['温柔', '知性', '善解人意', '有气质'], desc: '颜值高、性格好，和你有说不完的话。既是恋人也是挚友，互相扶持一起成长。' },
+  { name: '活泼开朗型', avatar: '🧑', traits: ['阳光', '幽默', '活力满满', '有趣'], desc: '和TA在一起永远不会无聊，每天都开开心心的。TA就是你的快乐源泉~' },
+  { name: '高冷学霸型', avatar: '👨‍🎓', traits: ['聪明', '高冷', '学霸', '专一'], desc: '外表高冷内心火热，智商超高能力强。虽然话不多但行动上超级宠你。' },
+  { name: '霸道总裁型', avatar: '👨‍💼', traits: ['霸气', '多金', '宠妻', '有能力'], desc: '在外说一不二，对你却温柔似水。"我的就是你的"，安全感爆棚！' },
+  { name: '文艺青年型', avatar: '👩‍🎨', traits: ['文艺', '浪漫', '有才', '懂生活'], desc: '懂艺术懂生活，和TA在一起每天都很浪漫。精神世界超级丰富~' },
+  { name: '邻家哥哥/姐姐型', avatar: '🧑‍🤝‍🧑', traits: ['暖心', '体贴', '会照顾人', '踏实'], desc: '像邻家哥哥/姐姐一样温暖贴心，把你宠成小朋友。踏实靠谱，是过日子的最佳人选。' }
+];
+
+const kidData = {
+  0: { desc: '没有孩子的牵绊，你和另一半尽情享受二人世界。时间和金钱都花在自己身上，潇洒自在~', kids: [] },
+  1: {
+    desc: '一个孩子刚刚好，全家的宠爱都给TA。孩子聪明懂事，是你们最大的骄傲。',
+    kids: [
+      { name: '宝宝', icon: '👧', achievement: '学霸+才艺双全' }
+    ]
+  },
+  2: {
+    desc: '一儿一女凑成"好"字，是最理想的家庭组合。孩子们相亲相爱，一家人其乐融融。',
+    kids: [
+      { name: '老大', icon: '👦', achievement: '运动健将' },
+      { name: '老二', icon: '👧', achievement: '艺术天才' }
+    ]
+  },
+  3: {
+    desc: '三个孩子热热闹闹，家里永远充满欢声笑语。虽然辛苦，但幸福感也是三倍的！',
+    kids: [
+      { name: '老大', icon: '👦', achievement: '学霸担当' },
+      { name: '老二', icon: '👧', achievement: '颜值担当' },
+      { name: '老三', icon: '👶', achievement: '团宠担当' }
+    ]
+  }
+};
+
+const lifeLevels = [
+  { min: 0, max: 40, level: '💪 努力搬砖', desc: '路漫漫其修远兮，吾将上下而求索。<br>加油干，未来会越来越好的！', keyword: '大器晚成' },
+  { min: 41, max: 60, level: '🌱 稳步上升', desc: '虽然不是大富大贵，但日子越过越好。<br>踏踏实实，小富即安也是一种幸福~', keyword: '稳步上升' },
+  { min: 61, max: 75, level: '🏡 中产无忧', desc: '有房有车，家庭美满，生活富足。<br>已经超过了大部分人，很不错了！', keyword: '人生赢家' },
+  { min: 76, max: 90, level: '💎 精英阶层', desc: '事业有成，财富自由，家庭幸福。<br>你就是传说中的别人家的孩子！', keyword: '天之骄子' },
+  { min: 91, max: 100, level: '👑 顶级人生', desc: '这是什么神仙剧本？！<br>财富爱情双丰收，你的人生简直开了挂！', keyword: '天选之子' }
+];
+
+const lifeTagPool = [
+  '💰 财富自由', '🏠 有房有车', '💕 神仙爱情', '👶 儿女双全',
+  '🚀 事业有成', '🌟 贵人相助', '🍀 运气爆棚', '🧠 聪明绝顶',
+  '✨ 颜值逆袭', '🌍 环游世界', '📚 学富五车', '🎯 心想事成'
+];
+
+// ========== 状态 ==========
+let currentQ = 0;
+let answers = [];
+
+// ========== 渲染 ==========
+function renderQuestion() {
+  const q = questions[currentQ];
+  const container = document.getElementById('questionContainer');
+  
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="question-num">第 ${q.id} 题</div>
+      <div class="question-title">${q.title}</div>
+      <div class="options">
+        ${q.options.map((opt, idx) => `
+          <div class="option-btn" data-index="${idx}" onclick="selectOption(${idx})">
+            <span class="option-icon">${opt.icon}</span>
+            <span class="option-text">${opt.text}</span>
+            <span class="check">✓</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  
+  const progress = ((currentQ + 1) / questions.length) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progressText').textContent = `第 ${currentQ + 1} 题 / 共 ${questions.length} 题`;
+  
+  const btn = document.getElementById('nextBtn');
+  btn.disabled = answers[currentQ] === undefined;
+  btn.textContent = currentQ === questions.length - 1 ? '✨ 揭晓未来人生' : '下一题 →';
+  
+  if (answers[currentQ] !== undefined) {
+    const idx = answers[currentQ].optionIndex;
+    document.querySelectorAll('.option-btn')[idx].classList.add('selected');
+  }
+}
+
+function selectOption(index) {
+  const q = questions[currentQ];
+  answers[currentQ] = {
+    questionId: q.id,
+    optionIndex: index,
+    value: q.options[index].value
+  };
+  
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === index);
+  });
+  
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === undefined) return;
+  
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+// ========== 计算结果 ==========
+function calculateResult() {
+  // 基础分 + 各选项加权
+  let totalScore = 50;
+  let wealthMult = 1;
+  let houseMult = 1;
+  let carMult = 1;
+  let loveScore = 70;
+  let kidsNum = 1;
+  
+  answers.forEach(answer => {
+    const v = answer.value;
+    if (v.wealth) wealthMult *= v.wealth;
+    if (v.house) houseMult *= v.house;
+    if (v.career) totalScore += (v.career - 70) * 0.15;
+    if (v.love) loveScore = v.love;
+    if (v.kids !== undefined) kidsNum = v.kids;
+    if (v.iq) totalScore += 5;
+    if (v.grit) totalScore += 6;
+    if (v.eq) totalScore += 4;
+    if (v.luck) totalScore += 5;
+  });
+  
+  // 财富指数转换为总分
+  totalScore += (wealthMult - 1) * 20;
+  
+  // 限制范围
+  totalScore = Math.max(20, Math.min(99, totalScore));
+  totalScore = Math.round(totalScore);
+  
+  // 人生等级
+  const level = lifeLevels.find(l => totalScore >= l.min && totalScore <= l.max) || lifeLevels[lifeLevels.length - 1];
+  
+  // 房子
+  const houseIndex = Math.min(houseTypes.length - 1, Math.max(0, Math.floor(houseMult * wealthMult * 1.5)));
+  const house = houseTypes[Math.min(houseTypes.length - 1, houseIndex + Math.floor(totalScore / 25))];
+  
+  // 车子
+  const carIndex = Math.min(carTypes.length - 1, Math.floor(wealthMult * 1.2 + totalScore / 30));
+  const car = carTypes[Math.min(carTypes.length - 1, carIndex)];
+  
+  // 财富
+  const wealthBase = 100 + totalScore * 30;
+  const wealth = Math.round(wealthBase * wealthMult);
+  
+  // 财富标签
+  const wTags = [];
+  if (wealth >= 2000) wTags.push('💎 财务自由');
+  if (wealthMult > 1.2) wTags.push('📈 投资达人');
+  if (totalScore > 80) wTags.push('🏆 事业有成');
+  if (totalScore > 90) wTags.push('👑 人生赢家');
+  if (wTags.length === 0) wTags.push('💪 潜力股');
+  
+  // 对象
+  const partnerIndex = Math.floor(Math.random() * partnerTypes.length);
+  const partner = partnerTypes[partnerIndex];
+  
+  // 孩子
+  const kidsInfo = kidData[kidsNum] || kidData[1];
+  
+  // 人生标签
+  const shuffledTags = [...lifeTagPool].sort(() => Math.random() - 0.5);
+  const selectedTags = shuffledTags.slice(0, 5);
+  
+  return {
+    totalScore,
+    level,
+    house,
+    car,
+    wealth,
+    wealthTags: wTags,
+    partner,
+    loveScore,
+    kidsInfo,
+    kidsNum,
+    lifeTags: selectedTags
+  };
+}
+
+// ========== 显示结果 ==========
+function showLoading() {
+  const overlay = document.getElementById('loadingOverlay');
+  const loadingText = document.getElementById('loadingText');
+  const loadingSub = document.getElementById('loadingSub');
+  overlay.classList.add('active');
+  
+  const steps = [
+    '正在窥探你的命运...',
+    '翻阅生死簿...',
+    '查询你的财运...',
+    '匹配你的另一半...',
+    '预测你的未来...',
+    '天机即将揭晓...'
+  ];
+  let step = 0;
+  const interval = setInterval(() => {
+    step++;
+    if (step < steps.length) {
+      loadingText.textContent = steps[step];
+      loadingSub.textContent = '请稍候...';
+    }
+  }, 400);
+  
+  setTimeout(() => {
+    clearInterval(interval);
+    overlay.classList.remove('active');
+    showResult();
+  }, 2400);
+}
+
+function showResult() {
+  const result = calculateResult();
+  
+  // 总分和等级
+  document.getElementById('lifeScore').textContent = result.totalScore;
+  document.getElementById('lifeLevel').textContent = result.level.level;
+  document.getElementById('lifeDesc').innerHTML = result.level.desc;
+  document.getElementById('keywordBig').textContent = result.level.keyword;
+  
+  // 人生标签
+  const tagsEl = document.getElementById('lifeTags');
+  tagsEl.innerHTML = result.lifeTags.map(t => `<span class="life-tag">${t}</span>`).join('');
+  
+  // 房子
+  const house = result.house;
+  document.getElementById('houseShowcase').style.background = house.bg;
+  document.getElementById('houseShowcase').innerHTML = `
+    ${house.icon}
+    <span class="house-grade">${house.grade}</span>
+  `;
+  document.getElementById('houseName').textContent = house.name;
+  document.getElementById('houseValue').textContent = house.value;
+  document.getElementById('houseDesc').textContent = house.desc;
+  
+  // 车子
+  const car = result.car;
+  document.getElementById('carShowcase').style.background = car.bg;
+  document.getElementById('carShowcase').textContent = car.icon;
+  document.getElementById('carName').textContent = car.name;
+  document.getElementById('carValue').textContent = car.value;
+  document.getElementById('carDesc').textContent = car.desc;
+  
+  // 财富
+  document.getElementById('wealthAmount').textContent = result.wealth;
+  const wTagsEl = document.getElementById('wealthTags');
+  wTagsEl.innerHTML = result.wealthTags.map(t => `<span class="wealth-tag">${t}</span>`).join('');
+  
+  // 对象
+  const partner = result.partner;
+  document.getElementById('partnerAvatar').textContent = partner.avatar;
+  document.getElementById('partnerName').textContent = partner.name;
+  document.getElementById('partnerTraits').innerHTML = partner.traits.map(t => `<span class="partner-trait">${t}</span>`).join('');
+  document.getElementById('partnerDesc').textContent = partner.desc;
+  
+  // 孩子
+  const kidsContainer = document.getElementById('kidsContainer');
+  if (result.kidsInfo.kids.length === 0) {
+    kidsContainer.innerHTML = '<div style="font-size:40px;">🆓</div>';
+  } else {
+    kidsContainer.innerHTML = result.kidsInfo.kids.map(k => `
+      <div class="kid-item">
+        <div class="kid-avatar" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(236,72,153,0.2));">${k.icon}</div>
+        <div class="kid-name">${k.name}</div>
+        <div class="kid-achievement">${k.achievement}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('kidsDesc').textContent = result.kidsInfo.desc;
+  
+  // 切换页面
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').classList.add('show');
+  window.scrollTo(0, 0);
+}
+
+// ========== 分享 ==========
+function showShareTip() {
+  const isWechat = /MicroMessenger/i.test(navigator.userAgent);
+  
+  if (isWechat) {
+    document.getElementById('shareMask').classList.add('active');
+  } else {
+    if (navigator.share) {
+      navigator.share({
+        title: '未来人生测试',
+        text: '测了测我的未来人生，居然这么壕！快来看看你的~',
+        url: window.location.href
+      });
+    } else {
+      alert('长按页面截图，分享给朋友比比谁的未来更牛~');
+    }
+  }
+}
+
+function hideShareTip() {
+  document.getElementById('shareMask').classList.remove('active');
+}
+
+function saveResult() {
+  alert('长按页面截图，保存你的未来人生~');
+}
+
+// ========== 重测 ==========
+function restart() {
+  currentQ = 0;
+  answers = [];
+  document.getElementById('quizPage').style.display = 'block';
+  document.getElementById('resultPage').classList.remove('show');
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+// ========== 初始化 ==========
+renderQuestion();
+</script>
+
+
+</body></html>
